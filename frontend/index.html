@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#20b900">
+  <title>TNM Mpamba — Loan UI Demo</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <button class="back-link" id="backButton" type="button">← Back</button>
+      <a class="logo" href="#" data-page="home">tnm <span>MPAMBA</span></a>
+      <button class="hamburger" id="menuButton" aria-label="Open menu">☰</button>
+    </div>
+    <div class="mobile-menu" id="mobileMenu">
+      <a href="#" data-page="home">Home</a>
+      <a href="#" data-page="apply1">Apply for demo</a>
+      <a href="#" data-page="result">Demo result</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- HOME / CALCULATOR -->
+    <section class="page active" id="home">
+      <div class="home-card">
+        <div class="center">
+          <h1>Get Your Loan<br>Fast &amp; Easy</h1>
+          <p class="tagline">Quick demonstration · Clear sample terms · No real loan</p>
+        </div>
+        <div class="calculator">
+          <h2>Loan Calculator</h2>
+          <div class="range-heading"><label for="loanAmount">Loan Amount (MWK)</label><strong id="amountLabel">MWK 250,000</strong></div>
+          <input type="range" id="loanAmount" min="25000" max="2500000" step="25000" value="250000">
+          <div class="range-limits"><span>MWK 25,000</span><span>MWK 2,500,000</span></div>
+          <div class="range-heading tenure-heading"><label for="loanTenure">Loan Tenure</label><strong id="tenureLabel">34 months</strong></div>
+          <input type="range" id="loanTenure" min="6" max="60" step="1" value="34">
+          <div class="range-limits"><span>6 months</span><span>60 months</span></div>
+          <div class="repayment"><span>Illustrative monthly repayment</span><strong id="monthlyLabel">MWK 8,395</strong></div>
+          <p class="interest-note">Example interest rate: 5% per annum · Not a real offer</p>
+        </div>
+        <button class="green-button" data-page="apply1">APPLY NOW</button>
+        <div class="benefits">
+          <div><span>⚡</span><p><b>Fast</b><small>Simple demonstration flow</small></p></div>
+          <div><span>🛡️</span><p><b>Safe demo</b><small>No credentials or payments</small></p></div>
+          <div><span>📱</span><p><b>Mobile friendly</b><small>Responsive interface</small></p></div>
+        </div>
+        <p class="disclaimer">Educational front-end recreation. Not affiliated with TNM or Mpamba. No financial service is offered.</p>
+      </div>
+    </section>
+
+    <!-- STEP 1 -->
+    <section class="page" id="apply1">
+      <div class="application-card">
+        <h1>Loan Application</h1>
+        <p class="step-caption">STEP 1 OF 3</p>
+        <div class="progress"><i class="done"></i><i></i><i></i></div>
+        <form id="stepOne">
+          <label for="loanType">Loan Type</label>
+          <select id="loanType" required><option>Personal Loan</option><option>Education Loan</option><option>Business Loan</option></select>
+          <label for="requestedAmount">Loan Amount (MWK)</label>
+          <input id="requestedAmount" type="number" min="25000" max="2500000" step="1000" value="1350000" required>
+          <label for="duration">Loan Duration</label>
+          <select id="duration" required><option>6 Months</option><option>12 Months</option><option>18 Months</option><option>24 Months</option><option>36 Months</option><option>48 Months</option><option>60 Months</option></select>
+          <label for="purpose">Purpose of Loan</label>
+          <textarea id="purpose" rows="3" placeholder="What will this loan be used for?" required></textarea>
+          <button class="green-button" type="submit">NEXT</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- STEP 2 -->
+    <section class="page" id="apply2">
+      <div class="application-card">
+        <h1>Loan Application</h1>
+        <p class="step-caption">STEP 2 OF 3</p>
+        <div class="progress"><i class="done"></i><i class="done"></i><i></i></div>
+        <form id="stepTwo">
+          <label for="firstName">First Name (sample)</label>
+          <input id="firstName" maxlength="40" placeholder="e.g. Alex" required>
+          <label for="lastName">Last Name (sample)</label>
+          <input id="lastName" maxlength="40" placeholder="e.g. Example" required>
+          <label for="email">Email Address (optional demo value)</label>
+          <input id="email" type="email" placeholder="alex@example.test">
+          <div class="safe-info">Use fictional sample details only. When opened from the Telegram bot, this demo application is sent to the configured administrator. Do not enter real personal or financial information.</div>
+          <button class="light-button" type="button" data-page="apply1">PREVIOUS</button>
+          <button class="green-button" type="submit">NEXT</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- STEP 3 -->
+    <section class="page" id="apply3">
+      <div class="application-card">
+        <h1>Loan Application</h1>
+        <p class="step-caption">STEP 3 OF 3</p>
+        <div class="progress"><i class="done"></i><i class="done"></i><i class="done"></i></div>
+        <form id="stepThree">
+          <label for="employment">Employment Status</label>
+          <select id="employment"><option>Employed</option><option>Self-employed</option><option>Student</option><option>Other</option></select>
+          <label for="income">Average Monthly Income (MWK)</label>
+          <input id="income" type="number" min="0" placeholder="e.g. 150000" required>
+          <div class="summary-box">
+            <h3>APPLICATION SUMMARY</h3>
+            <div><span>Loan Amount:</span><b id="sumAmount">MWK 1,350,000</b></div>
+            <div><span>Loan Tenure:</span><b id="sumDuration">12 Months</b></div>
+            <div><span>Loan Purpose:</span><b id="sumPurpose">—</b></div>
+            <div><span>Applicant:</span><b id="sumApplicant">—</b></div>
+            <div><span>Employment:</span><b id="sumEmployment">Employed</b></div>
+          </div>
+          <button class="light-button" type="button" data-page="apply2">PREVIOUS</button>
+          <button class="green-button" type="submit">SUBMIT APPLICATION</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- SUBMITTED -->
+    <section class="page" id="submitted">
+      <div class="message-card">
+        <div class="success-mark">✓</div>
+        <h1>Application Submitted</h1>
+        <p>Your sample loan application has been submitted successfully.</p>
+        <p>This is an educational demonstration. The configured Telegram administrator may receive the fictional sample application; no lender receives it and no real loan decision is made.</p>
+        <div class="soft-strip"><span class="tiny-spinner"></span> Demo flow ready to continue</div>
+        <button class="outline-button" data-page="login">CONTINUE DEMO</button>
+      </div>
+    </section>
+
+    <!-- SAFE LOGIN REPLACEMENT -->
+    <section class="page" id="login">
+      <div class="login-brand"><div class="logo-large">tnm <span>MPAMBA</span></div><p>Fast &amp; Simple Demo</p></div>
+      <div class="login-card">
+        <h1>Demo Login</h1>
+        <div class="phone-display">🇲🇼 &nbsp; +265 &nbsp; 000 000 000</div>
+        <div class="safe-info">The original recording shows a mobile-money PIN screen. For your safety, this recreation never asks for a PIN, password or banking credential.</div>
+        <button class="green-button" id="continueLogin">CONTINUE AS SAMPLE USER</button>
+        <button class="text-link" data-page="home">Cancel</button>
+      </div>
+    </section>
+
+    <!-- PROCESSING -->
+    <section class="page dark-page" id="processing">
+      <div class="processing-card">
+        <div class="orb"><span></span></div>
+        <h2>Processing...</h2>
+        <p>Preparing the demonstration...</p>
+      </div>
+    </section>
+
+    <!-- VERIFICATION SAFE REPLACEMENT -->
+    <section class="page" id="verify">
+      <div class="verification-card">
+        <h1>Verification Demo</h1>
+        <p>This step represents the verification screen in the recording.</p>
+        <div class="safe-info">Never share an SMS verification code with a website or person. This educational demo does not request or validate OTPs.</div>
+        <div class="code-placeholder"><span>•</span><span>•</span><span>•</span><span>•</span><span>•</span><span>•</span></div>
+        <div class="resend-row"><span>Verification simulation</span><b>DEMO ONLY</b></div>
+        <button class="green-button" id="confirmDemo">CONFIRM DEMO STEP</button>
+        <button class="text-link" data-page="home">Cancel</button>
+      </div>
+    </section>
+
+    <!-- CONFIRMED -->
+    <section class="page dark-page" id="confirmed">
+      <div class="processing-card">
+        <div class="orb"><span></span></div>
+        <h2>Demo Step Confirmed!</h2>
+        <p>Continuing to the sample result...</p>
+      </div>
+    </section>
+
+    <!-- APPROVAL / RESULT -->
+    <section class="page result-page" id="result">
+      <div class="result-card">
+        <div class="result-check">✓</div>
+        <h1>🎉 Congratulations!</h1>
+        <p class="result-intro">You have reached the final screen of the interface recreation.</p>
+        <div class="approved-amount"><span>SAMPLE AMOUNT</span><strong id="finalAmount">MWK 1,350,000</strong></div>
+        <div class="warning-box">
+          <b>⚠️ EDUCATIONAL DEMO — NOT A LOAN APPROVAL</b>
+          <p>This screen is fictional. No funds will be disbursed. Never pay an upfront “security deposit” to unlock a promised loan. Verify any financial provider independently.</p>
+        </div>
+        <h2 class="details-title">💳 Sample Details</h2>
+        <div class="detail-list">
+          <div><span class="detail-icon">🇲🇼</span><p><small>APPLICANT</small><b id="finalApplicant">Sample User</b></p></div>
+          <div><span class="detail-icon">💵</span><p><small>ILLUSTRATIVE MONTHLY AMOUNT</small><b id="finalMonthly">MWK 118,125</b></p></div>
+          <div><span class="detail-icon">📅</span><p><small>LOAN TENURE</small><b id="finalDuration">12 Months</b></p></div>
+          <div><span class="detail-icon">📈</span><p><small>EXAMPLE INTEREST RATE</small><b>5% APR (illustrative)</b></p></div>
+        </div>
+        <h2 class="details-title">Quick Actions</h2>
+        <div class="quick-actions">
+          <button data-action="deposit">💰 Deposit</button>
+          <button data-action="withdraw">💸 Withdraw</button>
+          <button data-action="statement">📄 Statements</button>
+        </div>
+        <div class="next-steps"><b>📱 Next Steps</b><p>This is the end of the interface demo. No SMS, payment, loan disbursement or account activity occurs.</p></div>
+        <button class="green-button" data-page="home">⌂ BACK TO HOME</button>
+      </div>
+    </section>
+  </main>
+
+  <footer>© 2026 TNM Mpamba UI study · Independent educational recreation · Not an official service</footer>
+  <div class="toast" id="toast" role="status"></div>
+</body>
+</html>
